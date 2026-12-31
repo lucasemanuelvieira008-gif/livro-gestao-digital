@@ -1,0 +1,49 @@
+name: Compilar app iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Verificar Xcode
+        run: |
+          xcodebuild -version
+          xcode-select -p
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar projeto Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Compilar para simulador
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project LivroGestaoIOS.xcodeproj \
+            -scheme LivroGestaoIOS \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Publicar artefato do simulador
+        uses: actions/upload-artifact@v4
+        with:
+          name: LivroGestaoIOS-simulador-nao-assinado
+          path: ios/build/DerivedData/Build/Products/Debug-iphonesimulator/LivroGestaoIOS.app
+          if-no-files-found: error
+          retention-days: 7

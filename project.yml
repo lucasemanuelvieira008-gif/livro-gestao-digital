@@ -1,0 +1,19 @@
+name: LivroGestaoIOS
+options:
+  bundleIdPrefix: br.com.livrogestao
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  LivroGestaoIOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: LivroGestaoIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.livrogestao.iphone
+        PRODUCT_NAME: Livro de Gestão
+        SWIFT_VERSION: 5.0
+        INFOPLIST_FILE: LivroGestaoIOS/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO

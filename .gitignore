@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+dados/
+*.db
+*.sqlite
+*.sqlite3
+backups/
+certificados/
+*.p12
+*.mobileprovision
+.DS_Store
+ios/*.xcodeproj/
+ios/build/
